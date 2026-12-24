@@ -7,7 +7,8 @@
 **Nukkit-KS** (*Nukkit-KitSune*) is a lightweight, high-performance Minecraft Bedrock server core forked from [Nukkit-MOT](https://github.com/MemoriesOfTime/Nukkit-MOT).
 
 ## ✨ Key Features
-* **Multi-Version Protocol:** Supports MCBE **1.4.0 — 1.26.70** out of the box.
+* **Multi-Version Protocol:** Supports MCBE **v1.4 - v26.71** out of the box.
+* (Comming-Soon)**Java protocols support** Supports MCJE **v26.4.1** out of the box.
 * **Java 21+ Only:** Built exclusively for modern JDK 21+ runtimes for maximum performance.
 * **Minimalist & Secure:** Stripped legacy commands — only essential built-ins remain (`/op`, `/version`, `/stop`).
 * **High-Load Ready:** Optimized architecture built to maintain a stable 20 TPS under heavy load.
