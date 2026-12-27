@@ -1,5 +1,6 @@
 package cn.nukkit;
 
+import cn.nukkit.network.java.PacketLocal;
 import cn.nukkit.utils.ServerKiller;
 import cn.nukkit.utils.Utils;
 import com.google.common.base.Preconditions;
@@ -39,10 +40,9 @@ import static cn.nukkit.utils.Utils.dynamic;
 @Log4j2
 public class Nukkit {
 
-    public static final String NUKKIT = "Kitsune";
-    public static final String AUTHOR = "https://github.com/lt-name";
+    public static final String NUKKIT = "KitSune";
     public static final String BRANCH = "master";
-    public static final String CONVERTOR_JAR = "https://github.com/mobliefan";
+    public static final String AUTHOR = "https://github.com/mobliefan";
     public final static Properties GIT_INFO = getGitInfo();
     public final static String VERSION = getVersion();
     public final static String API_VERSION = dynamic("CUSTOM");
@@ -87,6 +87,9 @@ public class Nukkit {
             if (TITLE) {
                 System.out.print("\u001B]0;Nukkit MOT\u0007");
             }
+            // Java Edition bridge: opens its port in the background once the server finished starting
+            // (worlds loaded, all plugins incl. DevTools enabled), so it never blocks or replaces anything.
+            PacketLocal.startWhenReady();
             new Server(PATH, DATA_PATH, PLUGIN_PATH, loadPlugins, debug);
         } catch (Throwable t) {
             log.throwing(t);
@@ -95,6 +98,9 @@ public class Nukkit {
         if (TITLE) {
             System.out.print("\u001B]0;Server shutting down...\u0007");
         }
+
+        log.debug("Stopping Java bridge...");
+        PacketLocal.stop();
 
         log.debug("Stopping other threads...");
 
